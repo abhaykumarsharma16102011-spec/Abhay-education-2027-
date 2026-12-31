@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101a35">
+  <title>Notes Library</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <img src="logo.png" alt="Logo" id="appLogo"
+           onerror="this.style.display='none'">
+      <div>
+        <h2>NOTES LIBRARY</h2>
+        <small>Your Digital Study Space</small>
+      </div>
+    </div>
+    <button class="home-btn" onclick="goHome()">⌂</button>
+  </header>
+
+  <main class="container">
+
+    <section id="homeScreen">
+      <div class="welcome">
+        <span class="tag">STUDY SMART</span>
+        <h1>Welcome to<br><span>Notes Library</span></h1>
+        <p>Choose your class and explore your notes.</p>
+      </div>
+
+      <h3 class="section-heading">SELECT YOUR CLASS</h3>
+
+      <div class="class-grid">
+        <button class="class-card c10" onclick="openClass('10')">
+          <span>01</span>
+          <h2>CLASS 10</h2>
+          <p>Secondary Education</p>
+          <b>Explore Subjects →</b>
+        </button>
+
+        <button class="class-card c11" onclick="openClass('11')">
+          <span>02</span>
+          <h2>CLASS 11</h2>
+          <p>Higher Secondary</p>
+          <b>Explore Subjects →</b>
+        </button>
+
+        <button class="class-card c12" onclick="openClass('12')">
+          <span>03</span>
+          <h2>CLASS 12</h2>
+          <p>Higher Secondary</p>
+          <b>Explore Subjects →</b>
+        </button>
+      </div>
+    </section>
+
+    <section id="subjectScreen" class="hidden">
+      <button class="back-btn" onclick="goHome()">← Back to Classes</button>
+      <div class="page-heading">
+        <span class="tag">YOUR LEARNING SPACE</span>
+        <h1 id="classTitle">CLASS 11</h1>
+        <p>Select a subject to view notes.</p>
+      </div>
+      <div id="subjectGrid" class="subject-grid"></div>
+    </section>
+
+    <section id="notesScreen" class="hidden">
+      <button class="back-btn" onclick="goSubjects()">← Back to Subjects</button>
+
+      <div class="page-heading">
+        <span class="tag">DIGITAL NOTEBOOK</span>
+        <h1 id="subjectTitle">MATHEMATICS</h1>
+        <p id="notesSubtitle">Your uploaded notes</p>
+      </div>
+
+      <div class="notes-info">
+        <div>
+          <strong id="noteCount">0</strong>
+          <small>Pages Uploaded</small>
+        </div>
+        <span>📚 My Notes</span>
+      </div>
+
+      <div id="notesGrid" class="notes-grid"></div>
+
+      <div id="emptyState" class="empty-state">
+        <div class="empty-icon">📄</div>
+        <h3>No Notes Yet</h3>
+        <p>Upload your first notes page here.</p>
+      </div>
+
+      <div class="upload-area">
+        <label for="fileInput" class="upload-btn">
+          ＋ Upload Notes
+        </label>
+        <input type="file" id="fileInput"
+               accept="image/*" multiple hidden>
+        <p>Select one or multiple screenshots from your gallery.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>NOTES LIBRARY © 2026</p>
+    <small>Learn • Practice • Succeed</small>
+  </footer>
+
+  <div id="viewer" class="viewer hidden">
+    <button class="close-viewer" onclick="closeViewer()">✕</button>
+    <img id="viewerImage" src="" alt="Notes page">
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+  <link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<meta name="theme-color" content="#101a35">
+</html>
